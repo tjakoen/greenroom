@@ -11,7 +11,6 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const cssEsc = (s) => String(s).replace(/["\\]/g, '\\$&');
   const fmtTime = (s) => (Number(s) || 0).toFixed(1) + 's';
 
   // Any write refused by demo mode comes back as { demo:true } — surface it once here (a toast,

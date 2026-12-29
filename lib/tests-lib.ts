@@ -276,7 +276,7 @@ export function setTestRole(rel: string, role: string): void {
     if (!tests.length) return;
     const meta = loadMeta();
     const key = metaKey(rel, tests[0].title);
-    meta[key] = { ...(meta[key] || {}), role };
+    meta[key] = { ...meta[key], role };
     writeFileSync(META_FILE, JSON.stringify(meta, null, 2) + "\n");
   } catch {
     /* meta is best-effort */

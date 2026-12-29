@@ -143,7 +143,7 @@ export function startRun(
     // disk. Both are only ever set by lib/run-config.ts's buildRunConfig — absent runConfig (demo,
     // or any caller with no DB session) leaves this spawn byte-identical to before Gate C.
     ...(runConfig?.urlsFile ? { GREENROOM_URLS_FILE: runConfig.urlsFile } : {}),
-    ...(runConfig?.credEnv ?? {}),
+    ...runConfig?.credEnv,
   };
   // SECURITY (platform): a Playwright spec is USER-AUTHORED arbitrary code (any account can edit
   // specs via the in-browser Editor) and its stdout is streamed to /api/stream + archived to the

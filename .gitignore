@@ -32,15 +32,8 @@ GRAIN-PLAN.md
 # Dependencies
 node_modules/
 
-# Lockfiles stay ignored — but NOT for the old reason. The original note here said bun could not
-# resolve a depth-2+ nested github git-dep graph (greenroom -> pantry -> 4 layers) so a lock could
-# never be regenerated. That blocker is GONE: @tjakoen/pantry was removed, the whole shared layer
-# is on public npmjs, and both `bun install` (82 pkgs) and `npm install` (83 pkgs) now resolve from
-# scratch against an empty HOME with no credentials. So a committed lock IS regenerable now, and
-# committing one would be a reasonable call for reproducibility — it is simply not the current
-# policy. Decide deliberately before changing it; do not "restore" it on the strength of the
-# stale reasoning that used to live here (audit 2026-08-03).
-bun.lock
+# bun.lock is committed so CI and a fresh clone install the same graph. npm's lock is not: bun is
+# the supported installer.
 package-lock.json
 
 # Playwright output. Anchored to the repo root (leading /) so these DON'T also

@@ -48,7 +48,7 @@ const PAGES = [
 // Two shots may share a route only when at least one reaches a distinct state via
 // `prepare`; without that they would be byte-identical (the bug this replaced).
 const plain = new Set();
-for (const { path, file, prepare } of PAGES) {
+for (const { path, prepare } of PAGES) {
   if (!prepare) {
     if (plain.has(path)) throw new Error(`two unprepared shots share ${path} — they would be identical`);
     plain.add(path);

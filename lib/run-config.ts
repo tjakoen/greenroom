@@ -108,7 +108,7 @@ export async function buildRunConfig(
     let password: string;
     try {
       password = await decryptSecret(row.secretEnc);
-    } catch (err) {
+    } catch {
       // Never log plaintext or the ciphertext — just that a row couldn't be decrypted (e.g. the
       // key rotated, plans/platform.md §10's "re-enterable, not catastrophic" case).
       console.warn(`[lib/run-config.ts] Could not decrypt credential ${row.id} (role "${row.role}") — skipping.`);

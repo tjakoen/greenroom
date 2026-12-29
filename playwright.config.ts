@@ -1,7 +1,7 @@
 import { join } from 'node:path';
 import { defineConfig, devices } from '@playwright/test';
 import * as dotenv from 'dotenv';
-import { getEnv, getEnvName, getSelectedEnvs, baseURLof } from './config/environments';
+import { getEnv, getSelectedEnvs, baseURLof } from './config/environments';
 
 // Gate A (plans/platform.md §6): each run gets its own output dir instead of the three shared,
 // overwritten-each-run paths (playwright-report/, test-results/, test-results/results.json).

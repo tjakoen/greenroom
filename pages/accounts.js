@@ -19,12 +19,6 @@
     clearTimeout(toast._t);
     toast._t = setTimeout(() => t.classList.remove('is-show'), 2600);
   }
-  function notice(msg) {
-    const n = $('accountsNotice');
-    if (!n) return;
-    n.textContent = msg;
-    n.hidden = false;
-  }
 
   // Same convention as pages/environments.js: a 401 means the session gate rejected us (or a
   // fetch raced an expiring session) — bounce to /login. A 403 is a scope violation (not your

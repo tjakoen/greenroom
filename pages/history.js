@@ -11,14 +11,6 @@
   // Monochrome, like the Run dashboard: the glyph carries the pass/fail signal, not a hue.
   const statusMark = (r) => (r === 'passed' ? '✓' : r === 'failed' ? '✕' : '○');
 
-  function toast(msg) {
-    const t = $('toast');
-    if (!t) return;
-    t.textContent = msg;
-    t.classList.add('is-show');
-    clearTimeout(toast._t);
-    toast._t = setTimeout(() => t.classList.remove('is-show'), 2600);
-  }
   const api = (path, opts) => fetch(path, opts).then((r) => r.json());
 
   let allRuns = [];

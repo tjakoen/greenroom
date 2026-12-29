@@ -21,7 +21,7 @@
 // SERVER layers — a fast parse guard (Bun.Transpiler, gates every PUT) and a real Playwright
 // compile via `playwright test --list` (POST /api/validate) that loads + collects the spec in a
 // browser-less Playwright context without running a single step.
-import { and, asc, desc, eq } from "drizzle-orm";
+import { asc, desc, eq } from "drizzle-orm";
 import { basename } from "node:path";
 import { join } from "node:path";
 import { writeFileSync } from "node:fs";
@@ -30,7 +30,7 @@ import { test, testVersion, type Visibility } from "../db/schema.ts";
 import { canRead, type ScopedUser } from "../lib/scope.ts";
 import { writeAudit } from "../lib/audit.ts";
 import { parseTests } from "../lib/tests-lib.ts";
-import { ROOT, TESTS_DIR, IS_DEMO, IS_LOCAL, denyInDemo, readFileMaybe, validTestFile } from "../lib/paths.ts";
+import { ROOT, IS_DEMO, IS_LOCAL, denyInDemo, readFileMaybe, validTestFile } from "../lib/paths.ts";
 
 export type ApiCtx = {
   req: Request;

@@ -1,0 +1,15 @@
+{
+  "ignorePatterns": [
+    "**/vendor/**",
+    "graphify-out/**"
+  ],
+  "rules": {
+    "no-control-regex": "off",
+    "no-unused-expressions": [
+      "error",
+      {
+        "allowTernary": true
+      }
+    ]
+  }
+}

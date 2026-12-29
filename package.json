@@ -8,7 +8,7 @@
     "type": "git",
     "url": "git+https://github.com/tjakoen/greenroom.git"
   },
-  "homepage": "https://tjakoen.github.io/greenroom",
+  "homepage": "https://portfolio.tjakoen.com/greenroom",
   "bugs": {
     "url": "https://github.com/tjakoen/greenroom/issues"
   },
@@ -28,7 +28,8 @@
     "report": "playwright show-report",
     "ui": "playwright test --ui",
     "codegen": "playwright codegen",
-    "deps:refresh": "bun update @tjakoen/batch @tjakoen/grain @tjakoen/mill @tjakoen/proof"
+    "deps:refresh": "bun update @tjakoen/batch @tjakoen/grain @tjakoen/mill @tjakoen/proof",
+    "lint": "oxlint --deny-warnings"
   },
   "devDependencies": {
     "@playwright/test": "^1.48.0",
@@ -36,16 +37,17 @@
     "bun-types": "^1.3.14",
     "dotenv": "^16.4.5",
     "drizzle-kit": "^0.31.10",
+    "oxlint": "1.100.0",
     "typescript": "^5.6.0"
   },
-  "//dependencies": "RUNTIME deps resolve ANONYMOUSLY from the public npm registry: a fresh clone installs with no token and no .npmrc. The shared layer (@tjakoen/batch, grain, mill, proof) is published to npmjs under the @tjakoen scope, pinned to exact versions for reproducibility. There is NO git-dep caveat any more: @tjakoen/pantry was removed (see //devDependencies), so both bun install and npm install resolve this repo from scratch with no credentials. Prefer bun install because it is what the VS Code tasks and npm start shell out to, not because npm is broken. bun.lock stays gitignored as a standing policy choice, not because a lock cannot be regenerated (it can — see .gitignore). @tjakoen/crumb (guided tours) is a normal dependency now that it is on npmjs; server.ts still imports it via a variable specifier inside try/catch, so the app degrades to tours-disabled rather than failing to boot if it is ever absent. PLATFORM DEPS, each justified in plans/platform.md section 8: better-auth + @better-auth/sso, drizzle-orm over embedded bun:sqlite, monaco-editor.",
+  "//dependencies": "RUNTIME deps resolve ANONYMOUSLY from the public npm registry: a fresh clone installs with no token and no .npmrc. The shared layer (@tjakoen/batch, grain, mill, proof) is published to npmjs under the @tjakoen scope, pinned to exact versions for reproducibility. One git dependency remains, transitively: @tjakoen/proof names @tjakoen/batch by a github commit (public, anonymous). @tjakoen/pantry was removed (see //devDependencies), so both bun install and npm install resolve this repo from scratch with no credentials. Prefer bun install because it is what the VS Code tasks and npm start shell out to, not because npm is broken. bun.lock is committed, so CI and a fresh clone install the same graph. @tjakoen/crumb (guided tours) is a normal dependency now that it is on npmjs; server.ts still imports it via a variable specifier inside try/catch, so the app degrades to tours-disabled rather than failing to boot if it is ever absent. PLATFORM DEPS, each justified in plans/platform.md section 8: better-auth + @better-auth/sso, drizzle-orm over embedded bun:sqlite, monaco-editor.",
   "dependencies": {
     "@better-auth/sso": "1.6.23",
-    "@tjakoen/batch": "0.1.0",
-    "@tjakoen/crumb": "0.1.4",
-    "@tjakoen/grain": "0.1.38",
-    "@tjakoen/mill": "0.2.0",
-    "@tjakoen/proof": "0.1.2",
+    "@tjakoen/batch": "0.4.0",
+    "@tjakoen/crumb": "0.1.11",
+    "@tjakoen/grain": "0.1.49",
+    "@tjakoen/mill": "0.4.4",
+    "@tjakoen/proof": "0.1.5",
     "better-auth": "1.6.25",
     "drizzle-orm": "0.45.2",
     "monaco-editor": "0.55.1"

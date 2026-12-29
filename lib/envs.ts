@@ -86,7 +86,7 @@ export function saveEnv(name: string, baseURL: string, login?: any): { ok: boole
   }
   const u = loadUrls();
   const isFirst = envNames().length === 0;
-  u[name] = { ...(u[name] || {}), baseURL: baseURL.replace(/\/+$/, "") };
+  u[name] = { ...u[name], baseURL: baseURL.replace(/\/+$/, "") };
   if (isFirst) u[name].default = true;
   if (login !== undefined) {
     const form = sanitizeLoginForm(login);

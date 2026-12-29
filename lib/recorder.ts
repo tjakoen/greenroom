@@ -8,7 +8,7 @@ import { spawn } from "node:child_process";
 // `chromium` is imported DYNAMICALLY at its one call site below, not here: a static import drags
 // playwright-core (and its unresolvable optional chromium-bidi deps) into the build graph, which
 // breaks `bun build --compile`. Pre-auth is on-demand, so deferring it costs nothing. Same in lib/pdf.ts.
-import { resolveLoginForm, baseURLof, DEFAULT_LOGIN_FORM, envNames } from "./envs.ts";
+import { resolveLoginForm, baseURLof, envNames } from "./envs.ts";
 import { resolveCred } from "./creds.ts";
 import { loadRolesRaw } from "./roles.ts";
 import { injectLogin } from "./adapt.ts";

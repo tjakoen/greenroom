@@ -116,7 +116,7 @@ async function enqueue(base: string, cookie: string, env: string): Promise<{ sta
 }
 
 test("per-user cap: a second in-flight run is refused 429, and it does NOT lock out other users", async () => {
-  const srv = await boot(4411, { GR_MAX_QUEUED_PER_USER: "1", GR_MAX_QUEUED: "50", GR_MAX_PARALLEL_RUNS: "1" });
+  const srv = await boot(4711, { GR_MAX_QUEUED_PER_USER: "1", GR_MAX_QUEUED: "50", GR_MAX_PARALLEL_RUNS: "1" });
   try {
     const alice = await signUp(srv.base, `alice-caps-${process.pid}@example.com`);
     const bob = await signUp(srv.base, `bob-caps-${process.pid}@example.com`);
@@ -143,7 +143,7 @@ test("per-user cap: a second in-flight run is refused 429, and it does NOT lock 
 }, 60_000);
 
 test("global cap: in-flight total is bounded across users, not just per user", async () => {
-  const srv = await boot(4412, { GR_MAX_QUEUED: "1", GR_MAX_QUEUED_PER_USER: "50", GR_MAX_PARALLEL_RUNS: "1" });
+  const srv = await boot(4712, { GR_MAX_QUEUED: "1", GR_MAX_QUEUED_PER_USER: "50", GR_MAX_PARALLEL_RUNS: "1" });
   try {
     const alice = await signUp(srv.base, `alice-global-${process.pid}@example.com`);
     const bob = await signUp(srv.base, `bob-global-${process.pid}@example.com`);
@@ -164,7 +164,7 @@ test("global cap: in-flight total is bounded across users, not just per user", a
 test("watchdog: a run past GR_RUN_TIMEOUT_MS is force-stopped and frees its slot", async () => {
   // 700ms ceiling with one slot: Playwright cannot finish booting in that time, so the run is still
   // alive when the watchdog fires. That is the hung-child case the watchdog exists for.
-  const srv = await boot(4413, { GR_RUN_TIMEOUT_MS: "700", GR_MAX_PARALLEL_RUNS: "1", GR_MAX_QUEUED: "50", GR_MAX_QUEUED_PER_USER: "50" });
+  const srv = await boot(4713, { GR_RUN_TIMEOUT_MS: "700", GR_MAX_PARALLEL_RUNS: "1", GR_MAX_QUEUED: "50", GR_MAX_QUEUED_PER_USER: "50" });
   try {
     const cookie = await signUp(srv.base, `watchdog-${process.pid}@example.com`);
     const env = await anEnv(srv.base, cookie);

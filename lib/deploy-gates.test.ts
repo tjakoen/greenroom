@@ -20,7 +20,7 @@ import type { Subprocess } from "bun";
 
 const SERVER = join(import.meta.dir, "..", "server.ts");
 // Distinct from platform-api.test.ts's 4399 so the suites can run concurrently.
-const PORT = 4407;
+const PORT = 4707;
 const BASE = `http://127.0.0.1:${PORT}`;
 const DB = `/tmp/gr-deploy-gates-${process.pid}.db`;
 const HOSTNAME = "greenroom.internal.test";

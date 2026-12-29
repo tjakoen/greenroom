@@ -142,8 +142,8 @@ publish rather than after.
 
 Stated plainly, because a case study that claims everything works is not worth reading:
 
-- **No lockfile is committed.** Runtime dependencies are exact pins, but the dev dependencies
-  use caret ranges, so two installs weeks apart can differ. Tracked as deploy hardening.
+- **The lockfile covers bun only.** bun.lock is committed, so CI installs what was tested; an npm
+  install still resolves the caret ranges fresh.
 - **Recording needs a real browser on a real screen**, so it is local-only by construction. A
   headless deployment refuses it rather than failing obscurely.
 - **The demo fixtures are committed screenshots and videos.** They make a fresh clone

@@ -1,6 +1,6 @@
 # 🎭 Greenroom
 
-[![Made with Claude](https://img.shields.io/badge/Made_with-Claude-D97757?logo=anthropic&logoColor=white)](https://tjakoen.github.io/notes/ten-times-zero)
+[![Made with Claude](https://img.shields.io/badge/Made_with-Claude-D97757?logo=anthropic&logoColor=white)](https://portfolio.tjakoen.com/notes/ten-times-zero)
 [![CI](https://github.com/tjakoen/greenroom/actions/workflows/ci.yml/badge.svg)](https://github.com/tjakoen/greenroom/actions/workflows/ci.yml)
 ![Playwright](https://img.shields.io/badge/Playwright-2EAD33?logo=playwright&logoColor=white)
 ![Bun](https://img.shields.io/badge/Bun-000000?logo=bun&logoColor=white)
@@ -13,7 +13,7 @@ one-click **bug bundle** (trace + video + screenshots + logs).
 
 It never needs your app's source. You tell it the URLs and how to log in.
 
-**See it before you clone it:** [tjakoen.github.io/greenroom](https://tjakoen.github.io/greenroom)
+**See it before you clone it:** [portfolio.tjakoen.com/greenroom](https://portfolio.tjakoen.com/greenroom)
 walks through what each screen does, with screenshots of it running.
 
 **Look before setting anything up:** `npm run demo` (or the VS Code task **🎬 Open Demo**) boots
@@ -77,8 +77,8 @@ Both guides link the same how-to pages: [writing checks](docs/guide/writing-chec
 6. Add your **roles & logins** in **Settings → Roles & logins**: create a role (e.g. `admin`),
    tick which sites it applies to, type a username + password for each, **Save**.
 
-> **Use `bun install`, not `npm install`.** A dev-only dependency pins a git commit npm refuses
-> to resolve; bun handles it. The VS Code tasks already use bun.
+> **Use `bun install`.** The committed `bun.lock` is what CI installs, and the VS Code tasks
+> already use bun.
 
 A **role** is a named account your tests sign in as. Role *definitions* (names + which sites)
 live in `config/roles.json`; the *credentials* go only into a private, git-ignored `.env`:
@@ -219,4 +219,4 @@ alignment runbook · **[plans/](plans/)** the design record ·
 MIT. See [LICENSE](LICENSE).
 
 ---
-🤖 **Built with Claude, so a non-coder never has to meet a terminal.** I decided what "no coding required" has to mean, Claude typed the dashboard that keeps that promise. **I don't prompt and pray, I prompt and prove.** [How I actually work with AI, receipts and all →](https://tjakoen.github.io/notes/ten-times-zero)
+🤖 **Built with Claude, so a non-coder never has to meet a terminal.** I decided what "no coding required" has to mean, Claude typed the dashboard that keeps that promise. **I don't prompt and pray, I prompt and prove.** [How I actually work with AI, receipts and all →](https://portfolio.tjakoen.com/notes/ten-times-zero)

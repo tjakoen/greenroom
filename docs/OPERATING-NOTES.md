@@ -22,16 +22,15 @@ and how the two editions differ. Split out so the front door stays a one-minute 
 >    resolves *empty* and overrides the user's valid `~/.npmrc` token, so every install 401s on a
 >    cold cache — invisible locally, fatal on a new machine.
 > 3. **`@tjakoen/pantry` was removed** as a devDependency: nothing imported it, and it alone
->    caused the nested git-dep wall (hence no committed lockfile), the `npm install` failure (a
+>    caused the nested git-dep wall, the `npm install` failure (a
 >    dead `tjakoen.github.io#afc640a` pin), and a `mill ^0.1.2` requirement that blocked the
 >    tokenless install. Run the catalog cockpit from its own checkout; `pantry.config.json` stays.
 > 4. **`@tjakoen/crumb` (guided tours) IS now a dependency** (`0.1.4`, published to npmjs
 >    2026-07-30 — this reverses the old "intentionally not a dependency / not yet published"
 >    rule). `server.ts` still imports it via a variable specifier in `try/catch`, so the app
 >    degrades to tours-disabled if it's ever absent; keep that guard.
-> 5. Prefer `bun install`; `bun.lock` stays git-ignored. **`npm install` now resolves too** (83
->    packages against an empty `HOME`, verified 2026-07-31) — the `pantry` git pin that used to
->    abort it is gone. Neither installer needs credentials.
+> 5. Prefer `bun install`; `bun.lock` is committed. `npm install` resolved too when last checked
+>    (2026-07-31, before the current pins). Neither installer needs credentials.
 
 ## Editions + working notes
 
